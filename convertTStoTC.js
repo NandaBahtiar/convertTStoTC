@@ -80,13 +80,14 @@ function generateTCContent(steps, tcFileName, isFirstOrLast) {
     runFlowSteps += `- runFlow:\n`;
     runFlowSteps += `    label: ${step1.label}\n`;
     runFlowSteps += `    commands:\n`;
+    runFlowSteps += `\n`;
     
     if (step2) {
       runFlowSteps += `      - runFlow:\n`;
       runFlowSteps += `          label: ${step2.label}\n`;
       runFlowSteps += `          commands:\n`;
       runFlowSteps += `            - waitForAnimationToEnd\n`;
-      runFlowSteps += `            - takeScreenshot: \${output.PATH_FOLDER_REPORT}/${screenshotCounter.toString().padStart(2, '0')}_${tcName}\n`;
+      runFlowSteps += `            - takeScreenshot: \${output.PATH_FOLDER_REPORT}/${screenshotCounter.toString().padStart(2, '0')}_\${TC}\n`;
       screenshotCounter++;
     }
     
